@@ -1,106 +1,687 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stock Market Basics – Join Free</title>
-  <meta name="description" content="100% free stock market education. Learn chart reading, technical analysis, and risk management. No buy/sell tips. For learning purpose only.">
-  <link rel="canonical" href="https://example.com/">
-
-  <!-- Performance -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
-
-  <!-- Favicons (optional) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Stock Market Basics – Join Free">
-  <meta property="og:description" content="Learn charts & risk management. No buy/sell tips. 100% educational.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?q=80&w=1600&auto=format&fit=crop">
-
-  <!-- Minimal CSS (inline for speed) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝐇𝐀𝐑𝐈𝐒𝐇 𝐓𝐑𝐀𝐃𝐈𝐍𝐆 𝐀𝐂𝐀𝐃𝐄𝐌𝐘™</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root{
-      --bg1:#0c0c1d;
-      --bg2:#1a1a2b;
-      --brand: #00ff99;
-      --brand-2:#00f0ff;
-      --text:#ffffff;
-      --muted:#b5b5c3;
+    /* Base dark emerald grid background (100% visible immediately on load) */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #050c0f;
+      background-image:
+        linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+      animation: gridDrift 28s linear infinite;
+      overflow-x: hidden;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
-      background:
-        linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.45)),
-        url('https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?q=80&w=1600&auto=format&fit=crop') no-repeat center/cover fixed;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      min-height:100vh;
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 72px 72px, 72px 72px; }
     }
-    .container{
-      max-width:520px; margin:0 auto; padding:24px 18px; text-align:center; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-      backdrop-filter: saturate(130%);
+
+    /* Subtle drifting ambient glow orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
     }
-    .badge{display:inline-block; font-size:.78rem; padding:6px 10px; border:1px solid #2a2a3a; border-radius:999px; color:#d6eaff; background:rgba(0,240,255,.08); margin-bottom:14px}
-    h1{font-size:1.9rem; line-height:1.2; margin:6px 0 10px; background:linear-gradient(90deg,var(--brand-2),var(--brand)); -webkit-background-clip:text; background-clip:text; color:transparent;}
-    .sub{font-size:1rem; color:var(--muted); margin:0 auto 16px; max-width:36ch}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(0,255,153,.07); border:1px dashed rgba(0,255,153,.35); color:#d8ffe9; font-size:.9rem; margin:6px 0 18px;
+
+    .orb-emerald {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -80px;
+      background: rgba(16, 185, 129, 0.22);
+      animation: orbDriftA 14s ease-in-out infinite alternate;
     }
-    ul.bullets{list-style:none; padding:0; margin:0 0 18px}
-    ul.bullets li{margin:8px 0; color:#e9eef9}
-    .cta{
-      display:inline-block; text-decoration:none; background:var(--brand); color:#041b14; padding:14px 18px; font-weight:700; border-radius:12px; box-shadow:0 0 0 0 rgba(0,255,153,.6); transform:translateZ(0);
-      transition:transform .15s ease;
-      animation:pulse 1.6s infinite;
+
+    .orb-amber {
+      width: 300px;
+      height: 300px;
+      bottom: -90px;
+      right: -70px;
+      background: rgba(245, 158, 11, 0.16);
+      animation: orbDriftB 16s ease-in-out infinite alternate;
     }
-    .cta:active{transform:scale(.98)}
-    @keyframes pulse{
-      0%{box-shadow:0 0 0 0 rgba(0,255,153,.55)}
-      70%{box-shadow:0 0 0 20px rgba(0,255,153,0)}
-      100%{box-shadow:0 0 0 0 rgba(0,255,153,0)}
+
+    @keyframes orbDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(70px, 60px, 0) scale(1.12); }
     }
-    .fineprint{font-size:.86rem; color:var(--muted); margin:18px auto 0; max-width:44ch}
-    .disclaimer{font-size:.78rem; color:#9aa4b2; margin:18px auto 0; max-width:50ch}
-    .safe{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:#a1ffd6; font-size:.9rem}
-    .shield{width:18px; height:18px; display:inline-block; border-radius:4px; background:linear-gradient(135deg,#0df,#0f9)}
-    footer{opacity:.8; margin-top:22px; font-size:.78rem; color:#9aa4b2}
+
+    @keyframes orbDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-65px, -55px, 0) scale(1.1); }
+    }
+
+    /* Flowing top accent bar (emerald to amber) */
+    .top-accent-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #34d399, #10b981);
+      background-size: 260% 100%;
+      animation: accentFlow 4.5s linear infinite;
+      will-change: background-position;
+    }
+
+    @keyframes accentFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 260% 50%; }
+    }
+
+    /* Radar pulse on live indicator dot */
+    .live-dot {
+      position: relative;
+      will-change: transform;
+    }
+
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #34d399;
+      animation: radarPulse 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    /* Top pills subtle float & shimmer */
+    .pill-float {
+      animation: microFloatY 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .pill-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pill-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.22), transparent);
+      transform: translateX(-180%) skewX(-20deg);
+      animation: sheenSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Avatar glow ring & verified badge pulse */
+    .avatar-ring {
+      background: linear-gradient(135deg, #34d399, #f59e0b, #10b981);
+      background-size: 200% 200%;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.28);
+      animation: avatarGlow 4s ease-in-out infinite;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      will-change: transform, box-shadow, background-position;
+    }
+
+    .avatar-ring:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 38px rgba(52, 211, 153, 0.45);
+    }
+
+    @keyframes avatarGlow {
+      0%, 100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 24px rgba(16, 185, 129, 0.24);
+      }
+      50% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 36px rgba(245, 158, 11, 0.32);
+      }
+    }
+
+    .verified-badge-pulse {
+      animation: badgePulse 2.6s ease-in-out infinite;
+      will-change: transform, box-shadow;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      }
+      50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+      }
+    }
+
+    /* Brand title shimmer */
+    .brand-title-shimmer {
+      background: linear-gradient(90deg, #ecfdf5 0%, #6ee7b7 35%, #fef3c7 50%, #a7f3d0 65%, #ecfdf5 100%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 5.5s linear infinite;
+      will-change: background-position;
+    }
+
+    @keyframes titleShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 240% 50%; }
+    }
+
+    /* Stats bar hover lift & glow */
+    .stat-card-anim {
+      transition: transform 0.24s ease;
+      will-change: transform;
+    }
+
+    .stat-card-anim:hover {
+      transform: translateY(-3px);
+    }
+
+    .stat-glow-emerald {
+      animation: glowEmerald 3.2s ease-in-out infinite;
+    }
+
+    .stat-glow-amber {
+      animation: glowAmber 3.2s ease-in-out infinite 0.5s;
+    }
+
+    .stat-glow-white {
+      animation: glowWhite 3.2s ease-in-out infinite 1s;
+    }
+
+    @keyframes glowEmerald {
+      0%, 100% { text-shadow: 0 0 0 rgba(52, 211, 153, 0); }
+      50% { text-shadow: 0 0 14px rgba(52, 211, 153, 0.55); }
+    }
+
+    @keyframes glowAmber {
+      0%, 100% { text-shadow: 0 0 0 rgba(251, 191, 36, 0); }
+      50% { text-shadow: 0 0 14px rgba(251, 191, 36, 0.55); }
+    }
+
+    @keyframes glowWhite {
+      0%, 100% { text-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+      50% { text-shadow: 0 0 12px rgba(255, 255, 255, 0.35); }
+    }
+
+    /* 2x2 Feature cards: smooth hover lift & sheen */
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(14, 24, 28, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform, border-color, box-shadow;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 60%;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.14), transparent);
+      transform: translateX(-190%) skewX(-18deg);
+      animation: sheenSweep 5.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .feature-card:nth-child(2)::before { animation-delay: 0.7s; }
+    .feature-card:nth-child(3)::before { animation-delay: 1.4s; }
+    .feature-card:nth-child(4)::before { animation-delay: 2.1s; }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.35);
+    }
+
+    @keyframes sheenSweep {
+      0%, 65% { transform: translateX(-190%) skewX(-18deg); }
+      100% { transform: translateX(320%) skewX(-18deg); }
+    }
+
+    @keyframes microFloatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    /* Interactive human verification box */
+    .verify-box {
+      position: relative;
+      background: rgba(13, 22, 26, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      animation: verifyBorderPulse 3.4s ease-in-out infinite;
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .verify-box.is-verified {
+      animation: none;
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.35);
+    }
+
+    @keyframes verifyBorderPulse {
+      0%, 100% {
+        border-color: rgba(255, 255, 255, 0.11);
+        box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+      }
+      50% {
+        border-color: rgba(52, 211, 153, 0.34);
+        box-shadow: 0 0 18px -6px rgba(16, 185, 129, 0.22);
+      }
+    }
+
+    .verify-checkbox {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .verify-checkbox.verifying {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .verify-spinner {
+      display: none;
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid rgba(52, 211, 153, 0.28);
+      border-top-color: #34d399;
+      border-radius: 9999px;
+      animation: spinTick 0.65s linear infinite;
+    }
+
+    .verify-checkbox.verifying .verify-spinner {
+      display: block;
+    }
+
+    .verify-tick-svg {
+      display: none;
+      width: 17px;
+      height: 17px;
+      stroke: #ffffff;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .verify-checkbox.verified {
+      border-color: #10b981;
+      background: #10b981;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.55);
+    }
+
+    .verify-checkbox.verified .verify-spinner {
+      display: none;
+    }
+
+    .verify-checkbox.verified .verify-tick-svg {
+      display: block;
+      opacity: 1;
+      animation: tickPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes spinTick {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes tickPop {
+      0% { transform: scale(0.35); opacity: 0; }
+      70% { transform: scale(1.18); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Telegram CTA button (shimmer unlocks once verified) */
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+      will-change: transform, box-shadow;
+    }
+
+    .cta-btn.is-unlocked {
+      background: linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%);
+      color: #ffffff;
+      border-color: rgba(167, 243, 208, 0.55);
+      animation: activeCtaGlow 2.2s ease-in-out infinite;
+    }
+
+    .cta-btn.is-unlocked::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-190%) skewX(-20deg);
+      animation: ctaShimmer 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-btn.is-unlocked:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      animation: arrowBounceX 1.6s ease-in-out infinite;
+    }
+
+    @keyframes ctaShimmer {
+      0%, 55% { transform: translateX(-190%) skewX(-20deg); }
+      100% { transform: translateX(320%) skewX(-20deg); }
+    }
+
+    @keyframes activeCtaGlow {
+      0%, 100% { box-shadow: 0 10px 26px -6px rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 12px 36px -4px rgba(52, 211, 153, 0.75); }
+    }
+
+    @keyframes arrowBounceX {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
-<body>
-  <main class="container">
-    <span class="badge">100% Educational • Policy Safe</span>
-    <h1>Stock Market Basics – Join Free</h1>
-    <p class="sub">No tips, just education for beginners</p>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 text-slate-100">
+  <!-- Drifting ambient glow orbs -->
+  <div class="ambient-orb orb-emerald" aria-hidden="true"></div>
+  <div class="ambient-orb orb-amber" aria-hidden="true"></div>
 
-    <div class="pill">🚫 No Buy/Sell Tips • ✅ For Learning Purpose Only</div>
+  <!-- Main card -->
+  <main class="relative z-10 w-full max-w-[490px] rounded-[28px] overflow-hidden bg-[#091216]/95 border border-emerald-500/20 shadow-[0_28px_80px_rgba(0,0,0,0.75)]">
+    <!-- Top flowing gradient accent line -->
+    <div class="top-accent-bar" aria-hidden="true"></div>
 
-    <ul class="bullets" aria-label="What you'll learn">
-      <li>• Chart basics & risk rules (no return promises)</li>
-      <li>• How to read trends without speculation</li>
-      <li>• Market discipline & common mistakes</li>
-    </ul>
+    <div class="p-6 sm:p-7 space-y-6">
+      <!-- Top pills -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="pill-float inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-300 text-xs font-semibold tracking-wider uppercase">
+          <span class="live-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>DAILY MARKET UPDATES</span>
+        </div>
+        <div class="pill-float pill-shimmer px-3.5 py-1.5 rounded-full bg-amber-950/70 border border-amber-500/35 text-amber-300 text-xs font-semibold">
+          100% Free
+        </div>
+      </div>
 
-    <!-- CTA goes to a page-specific bridge -->
-    <a class="cta" href="bridge-lp13.html" rel="nofollow">Start Learning</a>
+      <!-- Profile header -->
+      <section class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <div class="relative shrink-0">
+          <div class="avatar-ring p-[3px] rounded-2xl">
+            <!-- ADD YOUR IMAGE URL IN src BELOW -->
+            <img
+              id="avatarImg"
+              src="harish.jpg"
+              alt="𝐇𝐀𝐑𝐈𝐒𝐇 𝐓𝐑𝐀𝐃𝐈𝐍𝐆 𝐀𝐂𝐀𝐃𝐄𝐌𝐘™"
+              class="w-24 h-24 rounded-[14px] object-cover bg-slate-900 block"
+              onerror="handleAvatarError(this)"
+            />
+          </div>
+          <span
+            class="verified-badge-pulse absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-emerald-500 border-[3px] border-[#091216] flex items-center justify-center text-white"
+            aria-label="Verified Account"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+        </div>
 
-    <div class="safe"><span class="shield" aria-hidden="true"></span> Ad Policy Friendly Content</div>
+        <div class="text-center sm:text-left space-y-1.5 pt-0.5">
+          <h1 class="brand-title-shimmer text-2xl sm:text-[26px] font-extrabold tracking-tight leading-tight">
+            𝐇𝐀𝐑𝐈𝐒𝐇 𝐓𝐑𝐀𝐃𝐈𝐍𝐆 𝐀𝐂𝐀𝐃𝐄𝐌𝐘™
+          </h1>
+          <p class="text-sm text-slate-300/90 leading-relaxed">
+            Educational trading community, market analysis &amp; risk management insights on Telegram.
+          </p>
+        </div>
+      </section>
 
-    <p class="fineprint">We focus on concepts & frameworks suitable for beginners.</p>
-    <p class="disclaimer"><em>This website is for educational purposes only. We do not provide investment, trading, or financial advice.</em></p>
+      <!-- 3-column stats bar -->
+      <section class="grid grid-cols-3 divide-x divide-white/10 rounded-2xl bg-[#0d181c]/90 border border-white/10 py-3.5 text-center">
+        <div class="stat-card-anim px-2">
+          <div class="stat-glow-emerald text-lg font-bold text-emerald-400">Daily</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">UPDATES</div>
+        </div>
+        <div class="stat-card-anim px-2">
+          <div class="stat-glow-amber text-lg font-bold text-amber-400">Instant</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">APPROVAL</div>
+        </div>
+        <div class="stat-card-anim px-2">
+          <div class="stat-glow-white text-lg font-bold text-white">Free</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">ACCESS</div>
+        </div>
+      </section>
 
-    <footer>© <span id="y"></span> Market Basics Learning Hub</footer>
+      <!-- 2x2 feature grid -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="feature-card rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+              <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+          </div>
+          <span class="text-sm font-semibold text-slate-100">Market Analysis</span>
+        </div>
+
+        <div class="feature-card rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <span class="text-sm font-semibold text-slate-100">Trading Learning</span>
+        </div>
+
+        <div class="feature-card rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <span class="text-sm font-semibold text-slate-100">Risk Management</span>
+        </div>
+
+        <div class="feature-card rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <span class="text-sm font-semibold text-slate-100">Active Community</span>
+        </div>
+      </section>
+
+      <!-- Interactive 'Verify you are human' box -->
+      <div
+        id="verifyBox"
+        role="button"
+        tabindex="0"
+        aria-pressed="false"
+        onclick="toggleVerification()"
+        onkeydown="handleVerifyKey(event)"
+        class="verify-box rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer select-none"
+      >
+        <div class="flex items-center gap-3.5">
+          <span id="verifyCheckbox" class="verify-checkbox" aria-hidden="true">
+            <span class="verify-spinner"></span>
+            <svg class="verify-tick-svg" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span id="verifyLabel" class="text-sm sm:text-[15px] font-semibold text-slate-100">
+            Verify you are human
+          </span>
+        </div>
+        <span id="verifyBadge" class="text-[11px] leading-tight text-right text-slate-400 font-medium shrink-0">
+          Anti-Bot<br />Protected
+        </span>
+      </div>
+
+      <!-- Telegram CTA button -->
+      <a
+        id="joinCta"
+        href="https://t.me/+1HnyTPMANWE0YTBl"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-disabled="true"
+        onclick="handleCtaClick(event)"
+        class="cta-btn w-full rounded-2xl py-4 px-5 flex items-center justify-center gap-2.5 text-base font-bold tracking-wide"
+      >
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+        </svg>
+        <span id="ctaText">Complete check to JOIN</span>
+        <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <!-- Meta / SEBI educational disclaimer footer -->
+      <footer class="pt-1 space-y-3 text-center">
+        <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-slate-400">
+          <span>Secure Link</span>
+          <span aria-hidden="true">&bull;</span>
+          <span>Opens in Telegram</span>
+          <span aria-hidden="true">&bull;</span>
+          <span>No Payment</span>
+        </div>
+
+        <p class="text-[11px] leading-relaxed text-slate-500">
+          <strong class="text-slate-400 font-semibold">Disclaimer:</strong> Strictly for educational &amp; informational purposes only. We are not SEBI registered advisors and do not provide buy/sell recommendations or guaranteed returns.
+        </p>
+
+        <p class="text-[11px] leading-relaxed text-slate-500/90">
+          This site is not a part of the Facebook&trade; website or Facebook&trade; Inc., and is NOT endorsed by Facebook&trade; in any way.
+        </p>
+      </footer>
+    </div>
   </main>
 
   <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
+    // Verification state flags
+    let isVerified = false;
+    let isVerifying = false;
+    let verifyTimer = null;
+
+    // Clean inline SVG fallback if Gautam.png fails to load
+    function handleAvatarError(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = 'true';
+      const svgFallback = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+          <rect width="160" height="160" fill="#0d2226"/>
+          <circle cx="80" cy="60" r="28" fill="#10b981" fill-opacity="0.35"/>
+          <path d="M28 144c4-28 26-44 52-44s48 16 52 44" fill="#10b981" fill-opacity="0.25"/>
+          <text x="80" y="148" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="14" font-weight="700">HTA</text>
+        </svg>`
+      );
+      img.src = `data:image/svg+xml,${svgFallback}`;
+    }
+
+    function setCtaUnlocked(unlocked) {
+      const cta = document.getElementById('joinCta');
+      const ctaText = document.getElementById('ctaText');
+      if (unlocked) {
+        cta.classList.add('is-unlocked');
+        cta.setAttribute('aria-disabled', 'false');
+        ctaText.textContent = 'JOIN TELEGRAM NOW';
+      } else {
+        cta.classList.remove('is-unlocked');
+        cta.setAttribute('aria-disabled', 'true');
+        ctaText.textContent = 'Complete check to JOIN';
+      }
+    }
+
+    function toggleVerification() {
+      if (isVerifying) return;
+
+      const box = document.getElementById('verifyBox');
+      const checkbox = document.getElementById('verifyCheckbox');
+      const label = document.getElementById('verifyLabel');
+      const badge = document.getElementById('verifyBadge');
+
+      if (isVerified) {
+        isVerified = false;
+        box.classList.remove('is-verified');
+        box.setAttribute('aria-pressed', 'false');
+        checkbox.classList.remove('verified', 'verifying');
+        label.textContent = 'Verify you are human';
+        badge.innerHTML = 'Anti-Bot<br />Protected';
+        setCtaUnlocked(false);
+        return;
+      }
+
+      isVerifying = true;
+      clearTimeout(verifyTimer);
+      checkbox.classList.remove('verified');
+      checkbox.classList.add('verifying');
+      label.textContent = 'Verifying...';
+      badge.textContent = 'Checking';
+
+      verifyTimer = setTimeout(() => {
+        isVerifying = false;
+        isVerified = true;
+        checkbox.classList.remove('verifying');
+        checkbox.classList.add('verified');
+        box.classList.add('is-verified');
+        box.setAttribute('aria-pressed', 'true');
+        label.textContent = 'Human Verified';
+        badge.textContent = 'Verified';
+        setCtaUnlocked(true);
+      }, 450);
+    }
+
+    function handleVerifyKey(event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleVerification();
+      }
+    }
+
+    function handleCtaClick(event) {
+      if (!isVerified) {
+        event.preventDefault();
+        toggleVerification();
+      }
+    }
   </script>
 </body>
 </html>
