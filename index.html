@@ -3,702 +3,859 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝐇𝐀𝐑𝐈𝐒𝐇 𝐓𝐑𝐀𝐃𝐈𝐍𝐆 𝐀𝐂𝐀𝐃𝐄𝐌𝐘™</title>
+  <title>Harish Trading Academy // TWM_TERMINAL v3.8</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
- <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '3096932787327003');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=3096932787327003&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-    /* Base dark emerald grid background (100% visible immediately on load) */
+    /* Custom Typography & Base Setup */
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #050c0f;
-      background-image:
-        linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
-      background-size: 36px 36px;
-      animation: gridDrift 28s linear infinite;
+      font-family: 'Inter', sans-serif;
+      background-color: #060a14;
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
       overflow-x: hidden;
+      /* Subtle dark blue-gray grid overlay (~40px spacing) */
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
 
-    @keyframes gridDrift {
-      0% { background-position: 0 0, 0 0; }
-      100% { background-position: 72px 72px, 72px 72px; }
+    .font-mono-term {
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Subtle drifting ambient glow orbs */
-    .ambient-orb {
-      position: fixed;
-      border-radius: 9999px;
-      filter: blur(95px);
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform;
+    /* Infinite Horizontal Marquee Animation */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
     }
 
-    .orb-emerald {
-      width: 340px;
-      height: 340px;
-      top: -80px;
-      left: -80px;
-      background: rgba(16, 185, 129, 0.22);
-      animation: orbDriftA 14s ease-in-out infinite alternate;
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
     }
 
-    .orb-amber {
-      width: 300px;
-      height: 300px;
-      bottom: -90px;
-      right: -70px;
-      background: rgba(245, 158, 11, 0.16);
-      animation: orbDriftB 16s ease-in-out infinite alternate;
+    .animate-marquee:hover {
+      animation-play-state: paused;
     }
 
-    @keyframes orbDriftA {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(70px, 60px, 0) scale(1.12); }
-    }
-
-    @keyframes orbDriftB {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-65px, -55px, 0) scale(1.1); }
-    }
-
-    /* Flowing top accent bar (emerald to amber) */
-    .top-accent-bar {
-      height: 3px;
-      width: 100%;
-      background: linear-gradient(90deg, #10b981, #f59e0b, #34d399, #10b981);
-      background-size: 260% 100%;
-      animation: accentFlow 4.5s linear infinite;
-      will-change: background-position;
-    }
-
-    @keyframes accentFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 260% 50%; }
-    }
-
-    /* Radar pulse on live indicator dot */
-    .live-dot {
-      position: relative;
-      will-change: transform;
-    }
-
-    .live-dot::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 9999px;
-      border: 2px solid #34d399;
-      animation: radarPulse 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-      pointer-events: none;
-    }
-
-    @keyframes radarPulse {
-      0% { transform: scale(0.75); opacity: 0.9; }
-      100% { transform: scale(2.2); opacity: 0; }
-    }
-
-    /* Top pills subtle float & shimmer */
-    .pill-float {
-      animation: microFloatY 3.6s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .pill-shimmer {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pill-shimmer::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: 55%;
-      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.22), transparent);
-      transform: translateX(-180%) skewX(-20deg);
-      animation: sheenSweep 3.8s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    /* Avatar glow ring & verified badge pulse */
-    .avatar-ring {
-      background: linear-gradient(135deg, #34d399, #f59e0b, #10b981);
-      background-size: 200% 200%;
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.28);
-      animation: avatarGlow 4s ease-in-out infinite;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-      will-change: transform, box-shadow, background-position;
-    }
-
-    .avatar-ring:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 0 38px rgba(52, 211, 153, 0.45);
-    }
-
-    @keyframes avatarGlow {
+    /* Glowing green status dot */
+    @keyframes pulse-glow {
       0%, 100% {
-        background-position: 0% 50%;
-        box-shadow: 0 0 24px rgba(16, 185, 129, 0.24);
+        box-shadow: 0 0 6px #22c55e, 0 0 12px rgba(34, 197, 94, 0.6);
+        opacity: 1;
       }
       50% {
-        background-position: 100% 50%;
-        box-shadow: 0 0 36px rgba(245, 158, 11, 0.32);
+        box-shadow: 0 0 3px #22c55e, 0 0 6px rgba(34, 197, 94, 0.3);
+        opacity: 0.75;
       }
     }
 
-    .verified-badge-pulse {
-      animation: badgePulse 2.6s ease-in-out infinite;
-      will-change: transform, box-shadow;
+    .status-dot-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
     }
 
-    @keyframes badgePulse {
+    /* Avatar golden glow */
+    .avatar-glow {
+      box-shadow: 0 0 0 2.5px #fbbf24, 0 0 24px rgba(251, 191, 36, 0.38);
+      animation: avatar-glow-pulse 3.4s ease-in-out infinite;
+    }
+
+    @keyframes avatar-glow-pulse {
       0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+        box-shadow: 0 0 0 2.5px #fbbf24, 0 0 20px rgba(251, 191, 36, 0.32);
       }
       50% {
-        transform: scale(1.08);
-        box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+        box-shadow: 0 0 0 2.5px #fde047, 0 0 32px rgba(251, 191, 36, 0.58);
       }
     }
 
-    /* Brand title shimmer */
-    .brand-title-shimmer {
-      background: linear-gradient(90deg, #ecfdf5 0%, #6ee7b7 35%, #fef3c7 50%, #a7f3d0 65%, #ecfdf5 100%);
-      background-size: 240% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: titleShimmer 5.5s linear infinite;
-      will-change: background-position;
+    /* Subtle CTA hover lift & press feedback */
+    #ctaButton {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
-    @keyframes titleShimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 240% 50%; }
+    #ctaButton:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(251, 191, 36, 0.34);
     }
 
-    /* Stats bar hover lift & glow */
-    .stat-card-anim {
-      transition: transform 0.24s ease;
-      will-change: transform;
+    #ctaButton:active {
+      transform: translateY(0) scale(0.985);
     }
 
-    .stat-card-anim:hover {
-      transform: translateY(-3px);
-    }
-
-    .stat-glow-emerald {
-      animation: glowEmerald 3.2s ease-in-out infinite;
-    }
-
-    .stat-glow-amber {
-      animation: glowAmber 3.2s ease-in-out infinite 0.5s;
-    }
-
-    .stat-glow-white {
-      animation: glowWhite 3.2s ease-in-out infinite 1s;
-    }
-
-    @keyframes glowEmerald {
-      0%, 100% { text-shadow: 0 0 0 rgba(52, 211, 153, 0); }
-      50% { text-shadow: 0 0 14px rgba(52, 211, 153, 0.55); }
-    }
-
-    @keyframes glowAmber {
-      0%, 100% { text-shadow: 0 0 0 rgba(251, 191, 36, 0); }
-      50% { text-shadow: 0 0 14px rgba(251, 191, 36, 0.55); }
-    }
-
-    @keyframes glowWhite {
-      0%, 100% { text-shadow: 0 0 0 rgba(255, 255, 255, 0); }
-      50% { text-shadow: 0 0 12px rgba(255, 255, 255, 0.35); }
-    }
-
-    /* 2x2 Feature cards: smooth hover lift & sheen */
+    /* Feature card hover lift & subtle border glow */
     .feature-card {
-      position: relative;
-      overflow: hidden;
-      background: rgba(14, 24, 28, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      will-change: transform, border-color, box-shadow;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
     }
-
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: 60%;
-      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.14), transparent);
-      transform: translateX(-190%) skewX(-18deg);
-      animation: sheenSweep 5.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .feature-card:nth-child(2)::before { animation-delay: 0.7s; }
-    .feature-card:nth-child(3)::before { animation-delay: 1.4s; }
-    .feature-card:nth-child(4)::before { animation-delay: 2.1s; }
 
     .feature-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(16, 185, 129, 0.45);
-      box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.35);
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.38);
+      box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.85);
     }
 
-    @keyframes sheenSweep {
-      0%, 65% { transform: translateX(-190%) skewX(-18deg); }
-      100% { transform: translateX(320%) skewX(-18deg); }
-    }
-
-    @keyframes microFloatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-
-    /* Interactive human verification box */
-    .verify-box {
-      position: relative;
-      background: rgba(13, 22, 26, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      animation: verifyBorderPulse 3.4s ease-in-out infinite;
-      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .verify-box.is-verified {
-      animation: none;
-      border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(16, 185, 129, 0.08);
-      box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.35);
-    }
-
-    @keyframes verifyBorderPulse {
+    /* Chart Bar Breathing & Hover Effects */
+    @keyframes candle-breathe {
       0%, 100% {
-        border-color: rgba(255, 255, 255, 0.11);
-        box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+        transform: scaleY(1);
       }
       50% {
-        border-color: rgba(52, 211, 153, 0.34);
-        box-shadow: 0 0 18px -6px rgba(16, 185, 129, 0.22);
+        transform: scaleY(var(--candle-peak, 1.08));
       }
     }
 
-    .verify-checkbox {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 2px solid rgba(148, 163, 184, 0.55);
-      background: rgba(15, 23, 42, 0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    .chart-bar {
+      transition: transform 0.22s ease, filter 0.22s ease;
+      transform-origin: bottom center;
+      animation: candle-breathe 3.2s ease-in-out var(--candle-delay, 0s) infinite;
     }
 
-    .verify-checkbox.verifying {
-      border-color: #34d399;
-      background: rgba(16, 185, 129, 0.14);
+    .chart-bar:hover {
+      animation-play-state: paused;
+      transform: scaleY(1.16);
+      filter: brightness(1.22);
     }
 
-    .verify-spinner {
-      display: none;
-      width: 15px;
-      height: 15px;
-      border: 2.5px solid rgba(52, 211, 153, 0.28);
-      border-top-color: #34d399;
-      border-radius: 9999px;
-      animation: spinTick 0.65s linear infinite;
+    /* Smooth Toast Transition */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .verify-checkbox.verifying .verify-spinner {
-      display: block;
+    /* 1. Marquee dot pulse */
+    @keyframes ticker-dot-pulse {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.9);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.3);
+      }
     }
 
-    .verify-tick-svg {
-      display: none;
-      width: 17px;
-      height: 17px;
-      stroke: #ffffff;
-      stroke-width: 3.5;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .marquee-dot {
+      display: inline-block;
+      animation: ticker-dot-pulse 2.2s ease-in-out infinite;
     }
 
-    .verify-checkbox.verified {
-      border-color: #10b981;
-      background: #10b981;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.55);
+    /* 2. Terminal card entrance */
+    @keyframes terminal-enter {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .verify-checkbox.verified .verify-spinner {
-      display: none;
+    .terminal-card-enter {
+      animation: terminal-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .verify-checkbox.verified .verify-tick-svg {
-      display: block;
-      opacity: 1;
-      animation: tickPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* Staggered section entrance */
+    @keyframes section-fade-up {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    @keyframes spinTick {
-      to { transform: rotate(360deg); }
+    .anim-section {
+      animation: section-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0s) both;
     }
 
-    @keyframes tickPop {
-      0% { transform: scale(0.35); opacity: 0; }
-      70% { transform: scale(1.18); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+    /* 3. Avatar hover tilt & scale */
+    .avatar-wrap {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Telegram CTA button (shimmer unlocks once verified) */
-    .cta-btn {
+    .avatar-wrap:hover {
+      transform: scale(1.06) rotate(-3deg);
+    }
+
+    /* 4. Pill badges hover & gentle float */
+    @keyframes badge-float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-2.5px);
+      }
+    }
+
+    .pill-badge {
+      animation: badge-float 3.6s ease-in-out var(--badge-delay, 0s) infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .pill-badge:hover {
+      animation-play-state: paused;
+      transform: translateY(-3px) scale(1.04);
+      filter: brightness(1.15);
+      box-shadow: 0 6px 16px -6px rgba(251, 191, 36, 0.35);
+    }
+
+    /* 5. Primary CTA sheen sweep */
+    @keyframes cta-sheen {
+      0% {
+        transform: translateX(-140%) skewX(-20deg);
+      }
+      45%, 100% {
+        transform: translateX(260%) skewX(-20deg);
+      }
+    }
+
+    #ctaButton {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: transform 0.22s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
-      will-change: transform, box-shadow;
     }
 
-    .cta-btn.is-unlocked {
-      background: linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%);
-      color: #ffffff;
-      border-color: rgba(167, 243, 208, 0.55);
-      animation: activeCtaGlow 2.2s ease-in-out infinite;
-    }
-
-    .cta-btn.is-unlocked::before {
+    #ctaButton::after {
       content: '';
       position: absolute;
-      inset: 0;
-      width: 55%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      transform: translateX(-190%) skewX(-20deg);
-      animation: ctaShimmer 2.8s ease-in-out infinite;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      animation: cta-sheen 4.2s ease-in-out infinite;
       pointer-events: none;
     }
 
-    .cta-btn.is-unlocked:hover {
-      transform: translateY(-2px) scale(1.01);
+    /* 6. Stats blocks hover glow */
+    .stat-cell {
+      transition: background-color 0.22s ease, transform 0.22s ease;
     }
 
-    .cta-arrow {
-      display: inline-block;
-      animation: arrowBounceX 1.6s ease-in-out infinite;
+    .stat-cell:hover {
+      background-color: rgba(251, 191, 36, 0.05);
+      transform: translateY(-1px);
     }
 
-    @keyframes ctaShimmer {
-      0%, 55% { transform: translateX(-190%) skewX(-20deg); }
-      100% { transform: translateX(320%) skewX(-20deg); }
+    /* 8. Feature cards hover slide & glow */
+    .feature-card:hover {
+      transform: translateX(4px) translateY(-2px);
     }
 
-    @keyframes activeCtaGlow {
-      0%, 100% { box-shadow: 0 10px 26px -6px rgba(16, 185, 129, 0.45); }
-      50% { box-shadow: 0 12px 36px -4px rgba(52, 211, 153, 0.75); }
+    /* 9. Countdown tick pulse */
+    @keyframes countdown-tick {
+      0% {
+        transform: scale(1.05);
+        color: #fbbf24;
+      }
+      100% {
+        transform: scale(1);
+        color: inherit;
+      }
     }
 
-    @keyframes arrowBounceX {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(5px); }
+    .countdown-tick {
+      animation: countdown-tick 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* 10. Risk warning subtle border pulse */
+    @keyframes risk-border-pulse {
+      0%, 100% {
+        border-color: rgba(245, 158, 11, 0.42);
+        box-shadow: inset 0 0 0 rgba(251, 191, 36, 0);
+      }
+      50% {
+        border-color: rgba(251, 191, 36, 0.78);
+        box-shadow: inset 0 0 18px rgba(251, 191, 36, 0.06);
+      }
+    }
+
+    .risk-box-anim {
+      animation: risk-border-pulse 3.8s ease-in-out infinite;
+    }
+
+    /* 11. Footer links glow hover */
+    .footer-link {
+      position: relative;
+      transition: color 0.2s ease, text-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: #fde68a;
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+      transform: translateY(-1px);
+    }
+
+    /* 12. Modal open/close transitions */
+    @keyframes modal-panel-in {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes modal-panel-out {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+      }
+    }
+
+    #infoModal {
+      transition: opacity 0.22s ease;
+    }
+
+    #infoModal .modal-panel {
+      animation: modal-panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #infoModal.is-closing .modal-panel {
+      animation: modal-panel-out 0.18s ease-in both;
+    }
+
+    /* Respect reduced motion preferences */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+      .animate-marquee,
+      .status-dot-glow,
+      .avatar-glow,
+      .chart-bar,
+      .marquee-dot,
+      .terminal-card-enter,
+      .anim-section,
+      .pill-badge,
+      .countdown-tick,
+      .risk-box-anim,
+      #infoModal .modal-panel,
+      #infoModal.is-closing .modal-panel {
+        animation: none !important;
+      }
+
+      #ctaButton::after {
+        display: none !important;
+      }
+
+      #ctaButton,
+      .feature-card,
+      .chart-bar,
+      #toast,
+      .avatar-wrap,
+      .pill-badge,
+      .stat-cell,
+      .footer-link,
+      #infoModal {
+        transition: none !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 text-slate-100">
-  <!-- Drifting ambient glow orbs -->
-  <div class="ambient-orb orb-emerald" aria-hidden="true"></div>
-  <div class="ambient-orb orb-amber" aria-hidden="true"></div>
+<body class="flex flex-col min-h-screen selection:bg-amber-400/30 selection:text-amber-200">
 
-  <!-- Main card -->
-  <main class="relative z-10 w-full max-w-[490px] rounded-[28px] overflow-hidden bg-[#091216]/95 border border-emerald-500/20 shadow-[0_28px_80px_rgba(0,0,0,0.75)]">
-    <!-- Top flowing gradient accent line -->
-    <div class="top-accent-bar" aria-hidden="true"></div>
+  <!-- 1. Top Scrolling Marquee Ticker Bar -->
+  <header class="w-full bg-[#080d19] border-b border-[#1e293b] py-2.5 overflow-hidden select-none sticky top-0 z-30">
+    <div class="animate-marquee font-mono-term text-[11px] sm:text-xs tracking-widest uppercase text-slate-400 whitespace-nowrap">
+      <!-- Track 1 -->
+      <div class="flex items-center shrink-0">
+        <span class="mx-4 sm:mx-6">POSITION SIZING</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 0s;">•</span>
+        <span class="mx-4 sm:mx-6">CHART READING</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 0.25s;">•</span>
+        <span class="mx-4 sm:mx-6">TRADING PSYCHOLOGY</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 0.5s;">•</span>
+        <span class="mx-4 sm:mx-6">NIFTY BASICS</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 0.75s;">•</span>
+        <span class="mx-4 sm:mx-6">BANKNIFTY CONCEPTS</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 1s;">•</span>
+        <span class="mx-4 sm:mx-6">SUPPORT &amp; RESISTANCE</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 1.25s;">•</span>
+        <span class="mx-4 sm:mx-6">PRICE ACTION</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 1.5s;">•</span>
+        <span class="mx-4 sm:mx-6">RISK MANAGEMENT</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 1.75s;">•</span>
+      </div>
+      <!-- Track 2 (Duplicate for seamless infinite loop) -->
+      <div class="flex items-center shrink-0" aria-hidden="true">
+        <span class="mx-4 sm:mx-6">POSITION SIZING</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 0s;">•</span>
+        <span class="mx-4 sm:mx-6">CHART READING</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 0.25s;">•</span>
+        <span class="mx-4 sm:mx-6">TRADING PSYCHOLOGY</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 0.5s;">•</span>
+        <span class="mx-4 sm:mx-6">NIFTY BASICS</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 0.75s;">•</span>
+        <span class="mx-4 sm:mx-6">BANKNIFTY CONCEPTS</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 1s;">•</span>
+        <span class="mx-4 sm:mx-6">SUPPORT &amp; RESISTANCE</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 1.25s;">•</span>
+        <span class="mx-4 sm:mx-6">PRICE ACTION</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 1.5s;">•</span>
+        <span class="mx-4 sm:mx-6">RISK MANAGEMENT</span>
+        <span class="marquee-dot text-amber-400 text-xs" style="animation-delay: 1.75s;">•</span>
+      </div>
+    </div>
+  </header>
 
-    <div class="p-6 sm:p-7 space-y-6">
-      <!-- Top pills -->
-      <div class="flex items-center justify-between gap-3">
-        <div class="pill-float inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-300 text-xs font-semibold tracking-wider uppercase">
-          <span class="live-dot w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>DAILY MARKET UPDATES</span>
+  <!-- 2. Main Centered Terminal Container -->
+  <main class="flex-1 w-full flex items-start justify-center px-3 sm:px-6 py-8 sm:py-12">
+    <div class="terminal-card-enter w-full max-w-[540px] bg-[#0b1220] border border-[#1e293b] rounded-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] overflow-hidden">
+
+      <!-- Window Title Bar -->
+      <div class="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-[#1e293b] bg-[#090f1d]/80">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#22c55e] status-dot-glow"></span>
+          <span class="font-mono-term text-[11px] sm:text-xs font-semibold tracking-wider text-slate-100">
+            TWM_TERMINAL // v3.8
+          </span>
         </div>
-        <div class="pill-float pill-shimmer px-3.5 py-1.5 rounded-full bg-amber-950/70 border border-amber-500/35 text-amber-300 text-xs font-semibold">
-          100% Free
+        <!-- macOS-style window dots -->
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#eab308]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#f97316]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#ef4444]"></span>
         </div>
       </div>
 
-      <!-- Profile header -->
-      <section class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-        <div class="relative shrink-0">
-          <div class="avatar-ring p-[3px] rounded-2xl">
-            <!-- ADD YOUR IMAGE URL IN src BELOW -->
-            <img
-              id="avatarImg"
-              src="harish.jpg"
-              alt="𝐇𝐀𝐑𝐈𝐒𝐇 𝐓𝐑𝐀𝐃𝐈𝐍𝐆 𝐀𝐂𝐀𝐃𝐄𝐌𝐘™"
-              class="w-24 h-24 rounded-[14px] object-cover bg-slate-900 block"
-              onerror="handleAvatarError(this)"
-            />
-          </div>
-          <span
-            class="verified-badge-pulse absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-emerald-500 border-[3px] border-[#091216] flex items-center justify-center text-white"
-            aria-label="Verified Account"
-          >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
+      <!-- Profile / Hero Section -->
+      <section class="anim-section px-5 sm:px-7 pt-8 pb-7 flex flex-col items-center text-center" style="--anim-delay: 0.08s;">
+        <!-- Circular Avatar (100px x 100px) with Golden Border & Glow -->
+        <div class="avatar-wrap w-[100px] h-[100px] rounded-full avatar-glow overflow-hidden mb-5 bg-[#111827] flex items-center justify-center relative">
+          <!-- Replace src below with your custom trader avatar image URL (e.g., https://example.com/avatar.jpg) -->
+          <img
+            id="avatarImage"
+            src="harish.jpg"
+            alt="Harish Trading Academy Profile Avatar"
+            class="w-full h-full object-cover"
+            loading="eager"
+            onerror="this.onerror=null; this.replaceWith(document.getElementById('avatarFallbackSvg').cloneNode(true));"
+          />
+
+          <!-- Fallback stylized trader portrait SVG (used automatically if image URL fails to load) -->
+          <template id="avatarFallbackSvg">
+            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Harish Trading Academy Profile Avatar">
+              <defs>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+                <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#334155"/>
+                  <stop offset="100%" stop-color="#1e293b"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" fill="url(#bgGrad)"/>
+              <!-- Subtle chart lines in background -->
+              <polyline points="8,75 24,58 38,65 55,35 72,46 92,22" fill="none" stroke="rgba(251,191,36,0.2)" stroke-width="2"/>
+              <!-- Shoulders -->
+              <path d="M18,100 C18,78 32,68 50,68 C68,68 82,78 82,100 Z" fill="url(#shirtGrad)"/>
+              <!-- Collar -->
+              <path d="M40,69 L50,84 L60,69" fill="none" stroke="#fbbf24" stroke-width="2"/>
+              <!-- Neck -->
+              <rect x="44" y="56" width="12" height="14" rx="5" fill="#d4a373"/>
+              <!-- Head -->
+              <ellipse cx="50" cy="44" rx="15" ry="17.5" fill="#e0b289"/>
+              <!-- Hair -->
+              <path d="M35,41 C34,27 42,22 50,22 C59,22 66,27 65,41 C63,34 57,30 50,31 C42,32 37,35 35,41 Z" fill="#0f172a"/>
+              <!-- Glasses -->
+              <g stroke="#0f172a" stroke-width="1.8" fill="rgba(255,255,255,0.12)">
+                <rect x="39" y="40" width="9" height="6.5" rx="1.8"/>
+                <rect x="52" y="40" width="9" height="6.5" rx="1.8"/>
+                <line x1="48" y1="43" x2="52" y2="43"/>
+              </g>
+              <!-- Beard/Mustache subtle -->
+              <path d="M38,49 C39,58 44,61 50,61 C56,61 61,58 62,49 C60,55 56,57 50,57 C44,57 40,55 38,49 Z" fill="#1e293b" opacity="0.85"/>
+              <!-- Subtle smile -->
+              <path d="M46,52 Q50,55 54,52" fill="none" stroke="#92400e" stroke-width="1.3" stroke-linecap="round"/>
             </svg>
+          </template>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="text-2xl sm:text-[26px] font-extrabold uppercase tracking-wide text-white leading-tight">
+          HARISH TRADING ACADEMY
+        </h1>
+
+        <!-- Subheading -->
+        <p class="font-mono-term text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-[#f59e0b] mt-2">
+          STOCK MARKET EDUCATION COMMUNITY
+        </p>
+
+        <!-- 3 Horizontal Pill Badges -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-5 mb-6">
+          <span class="pill-badge font-mono-term text-[10px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full border border-amber-400/70 bg-amber-400/10 text-amber-300" style="--badge-delay: 0s;">
+            EDUCATION FIRST
+          </span>
+          <span class="pill-badge font-mono-term text-[10px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full border border-[#f43f5e]/80 bg-[#f43f5e]/10 text-[#fb7185] flex items-center gap-1.5" style="--badge-delay: 0.35s;">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#f43f5e]"></span>
+            FREE COMMUNITY
+          </span>
+          <span class="pill-badge font-mono-term text-[10px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full border border-[#06b6d4]/80 bg-[#06b6d4]/10 text-[#22d3ee]" style="--badge-delay: 0.7s;">
+            TELEGRAM
           </span>
         </div>
 
-        <div class="text-center sm:text-left space-y-1.5 pt-0.5">
-          <h1 class="brand-title-shimmer text-2xl sm:text-[26px] font-extrabold tracking-tight leading-tight">
-            𝐇𝐀𝐑𝐈𝐒𝐇 𝐓𝐑𝐀𝐃𝐈𝐍𝐆 𝐀𝐂𝐀𝐃𝐄𝐌𝐘™
-          </h1>
-          <p class="text-sm text-slate-300/90 leading-relaxed">
-            Educational trading community, market analysis &amp; risk management insights on Telegram.
+        <!-- Primary CTA Button -->
+        <a
+          href="https://t.me/+1HnyTPMANWE0YTBl"
+          target="_blank"
+          rel="noopener noreferrer"
+          id="ctaButton"
+          class="w-full py-4 px-5 rounded-xl bg-[#fbbf24] hover:bg-[#f59e0b] active:scale-[0.99] transition-all duration-150 flex items-center justify-center gap-3 shadow-[0_6px_24px_rgba(251,191,36,0.22)] cursor-pointer"
+        >
+          <span class="w-7 h-7 rounded-full bg-[#0b1220] flex items-center justify-center shrink-0">
+            <!-- Telegram Paper Plane SVG -->
+            <svg class="w-4 h-4 text-[#fbbf24] -ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+          </span>
+          <span class="text-sm sm:text-[15px] font-extrabold uppercase tracking-wider text-[#0b1220]">
+            JOIN FREE TELEGRAM CHANNEL
+          </span>
+        </a>
+      </section>
+
+      <!-- 3-Column Stats Strip -->
+      <section class="anim-section grid grid-cols-3 border-y border-[#1e293b] bg-[#09101d]/60 py-5 px-2 text-center" style="--anim-delay: 0.16s;">
+        <div class="stat-cell rounded-lg py-1">
+          <div class="text-sm sm:text-base font-extrabold text-[#fbbf24] tracking-wide">FREE</div>
+          <div class="font-mono-term text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 mt-1">TO JOIN</div>
+        </div>
+        <div class="stat-cell border-x border-[#1e293b]/70 py-1">
+          <div class="text-sm sm:text-base font-extrabold text-white tracking-wide">BASICS</div>
+          <div class="font-mono-term text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 mt-1">TO ADVANCED</div>
+        </div>
+        <div class="stat-cell rounded-lg py-1">
+          <div class="text-sm sm:text-base font-extrabold text-[#10b981] tracking-wide">RISK</div>
+          <div class="font-mono-term text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 mt-1">FOCUSED</div>
+        </div>
+      </section>
+
+      <!-- Chart Pattern Illustration Section -->
+      <section class="anim-section px-5 sm:px-7 pt-6 pb-2" style="--anim-delay: 0.24s;">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+            <span class="font-mono-term text-[10px] uppercase tracking-widest text-slate-400">
+              CHART PATTERN ILLUSTRATION
+            </span>
+          </div>
+          <span class="font-mono-term text-[10px] uppercase tracking-widest text-slate-500">
+            SAMPLE GRAPHIC ONLY
+          </span>
+        </div>
+
+        <div class="w-full h-24 rounded-xl bg-[#070c16] border border-[#1e293b] px-4 sm:px-6 pt-4 pb-3 flex items-end justify-between gap-2">
+          <!-- Bar 1: red/rose ~30% -->
+          <div class="chart-bar w-2.5 sm:w-3 rounded-t-sm bg-[#f43f5e]" style="height: 30%; --candle-peak: 1.12; --candle-delay: 0s;" title="Bearish Candle"></div>
+          <!-- Bar 2: green/emerald ~60% -->
+          <div class="chart-bar w-2.5 sm:w-3 rounded-t-sm bg-[#10b981]" style="height: 60%; --candle-peak: 1.07; --candle-delay: 0.25s;" title="Bullish Candle"></div>
+          <!-- Bar 3: green/emerald ~20% -->
+          <div class="chart-bar w-2.5 sm:w-3 rounded-t-sm bg-[#10b981]" style="height: 20%; --candle-peak: 1.16; --candle-delay: 0.5s;" title="Bullish Consolidation"></div>
+          <!-- Bar 4: red/rose ~35% -->
+          <div class="chart-bar w-2.5 sm:w-3 rounded-t-sm bg-[#f43f5e]" style="height: 35%; --candle-peak: 1.1; --candle-delay: 0.75s;" title="Pullback Candle"></div>
+          <!-- Bar 5: green/emerald ~65% -->
+          <div class="chart-bar w-2.5 sm:w-3 rounded-t-sm bg-[#10b981]" style="height: 65%; --candle-peak: 1.06; --candle-delay: 1s;" title="Breakout Candle"></div>
+          <!-- Bar 6: green/emerald ~75% -->
+          <div class="chart-bar w-2.5 sm:w-3 rounded-t-sm bg-[#10b981]" style="height: 75%; --candle-peak: 1.05; --candle-delay: 1.25s;" title="Momentum Candle"></div>
+          <!-- Bar 7: red/rose ~18% -->
+          <div class="chart-bar w-2.5 sm:w-3 rounded-t-sm bg-[#f43f5e]" style="height: 18%; --candle-peak: 1.18; --candle-delay: 1.5s;" title="Minor Retest"></div>
+          <!-- Bar 8: green/emerald ~72% -->
+          <div class="chart-bar w-2.5 sm:w-3 rounded-t-sm bg-[#10b981]" style="height: 72%; --candle-peak: 1.06; --candle-delay: 1.75s;" title="Continuation Candle"></div>
+        </div>
+      </section>
+
+      <!-- Three Feature Cards Stack -->
+      <section class="anim-section px-5 sm:px-7 py-5 space-y-3" style="--anim-delay: 0.32s;">
+        <!-- Card 1 -->
+        <div class="feature-card anim-section flex items-center gap-4 p-4 rounded-xl bg-[#0d1526] border border-[#1e293b]" style="--anim-delay: 0.34s;">
+          <div class="w-11 h-11 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+            <!-- Concentric Target Icon -->
+            <svg class="w-5 h-5 text-[#fbbf24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="8"/>
+              <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.2"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-[15px] font-bold text-white">Nifty &amp; BankNifty Concepts</h2>
+            <p class="font-mono-term text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">
+              LEARN SUPPORT &amp; RESISTANCE
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="feature-card anim-section flex items-center gap-4 p-4 rounded-xl bg-[#0d1526] border border-[#1e293b]" style="--anim-delay: 0.42s;">
+          <div class="w-11 h-11 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+            <!-- Pulse / Line Icon -->
+            <svg class="w-5 h-5 text-[#10b981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 12 8 12 10 8 14 16 16 12 21 12"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-[15px] font-bold text-white">Market Commentary</h2>
+            <p class="font-mono-term text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">
+              GENERAL VIEWS, NOT TIPS
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="feature-card anim-section flex items-center gap-4 p-4 rounded-xl bg-[#0d1526] border border-[#1e293b]" style="--anim-delay: 0.5s;">
+          <div class="w-11 h-11 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
+            <!-- Diamond Icon -->
+            <svg class="w-5 h-5 text-[#06b6d4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <polygon points="12 3 21 12 12 21 3 12 12 3"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-[15px] font-bold text-white">Trader Education</h2>
+            <p class="font-mono-term text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">
+              PRICE ACTION &amp; RISK MANAGEMENT
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Redirect Countdown -->
+      <div class="anim-section px-5 sm:px-7 pt-2 pb-4" style="--anim-delay: 0.54s;">
+        <p id="countdownText" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+          Redirecting in 15s...
+        </p>
+      </div>
+
+      <!-- Risk Warning Box -->
+      <section class="anim-section px-5 sm:px-7 pb-6" style="--anim-delay: 0.58s;">
+        <div class="risk-box-anim rounded-xl bg-[#181512]/80 border border-[#f59e0b]/45 p-4 sm:p-5">
+          <p class="font-mono-term text-[11px] sm:text-xs leading-relaxed text-slate-300">
+            <span class="font-bold text-[#fbbf24] uppercase">RISK WARNING:</span>
+            Trading in equities and derivatives involves substantial risk of loss. All content is educational only and is not investment advice. No profits or returns are promised or guaranteed. Past performance does not indicate future results.
           </p>
         </div>
       </section>
 
-      <!-- 3-column stats bar -->
-      <section class="grid grid-cols-3 divide-x divide-white/10 rounded-2xl bg-[#0d181c]/90 border border-white/10 py-3.5 text-center">
-        <div class="stat-card-anim px-2">
-          <div class="stat-glow-emerald text-lg font-bold text-emerald-400">Daily</div>
-          <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">UPDATES</div>
-        </div>
-        <div class="stat-card-anim px-2">
-          <div class="stat-glow-amber text-lg font-bold text-amber-400">Instant</div>
-          <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">APPROVAL</div>
-        </div>
-        <div class="stat-card-anim px-2">
-          <div class="stat-glow-white text-lg font-bold text-white">Free</div>
-          <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">ACCESS</div>
-        </div>
-      </section>
-
-      <!-- 2x2 feature grid -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="feature-card rounded-2xl p-3.5 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-              <polyline points="16 7 22 7 22 13"></polyline>
-            </svg>
-          </div>
-          <span class="text-sm font-semibold text-slate-100">Market Analysis</span>
-        </div>
-
-        <div class="feature-card rounded-2xl p-3.5 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-            </svg>
-          </div>
-          <span class="text-sm font-semibold text-slate-100">Trading Learning</span>
-        </div>
-
-        <div class="feature-card rounded-2xl p-3.5 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-          </div>
-          <span class="text-sm font-semibold text-slate-100">Risk Management</span>
-        </div>
-
-        <div class="feature-card rounded-2xl p-3.5 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-          </div>
-          <span class="text-sm font-semibold text-slate-100">Active Community</span>
-        </div>
-      </section>
-
-      <!-- Interactive 'Verify you are human' box -->
-      <div
-        id="verifyBox"
-        role="button"
-        tabindex="0"
-        aria-pressed="false"
-        onclick="toggleVerification()"
-        onkeydown="handleVerifyKey(event)"
-        class="verify-box rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer select-none"
-      >
-        <div class="flex items-center gap-3.5">
-          <span id="verifyCheckbox" class="verify-checkbox" aria-hidden="true">
-            <span class="verify-spinner"></span>
-            <svg class="verify-tick-svg" viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span id="verifyLabel" class="text-sm sm:text-[15px] font-semibold text-slate-100">
-            Verify you are human
-          </span>
-        </div>
-        <span id="verifyBadge" class="text-[11px] leading-tight text-right text-slate-400 font-medium shrink-0">
-          Anti-Bot<br />Protected
-        </span>
-      </div>
-
-      <!-- Telegram CTA button -->
-      <a
-        id="joinCta"
-        href="https://t.me/+1HnyTPMANWE0YTBl"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-disabled="true"
-        onclick="handleCtaClick(event)"
-        class="cta-btn w-full rounded-2xl py-4 px-5 flex items-center justify-center gap-2.5 text-base font-bold tracking-wide"
-      >
-        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
-        </svg>
-        <span id="ctaText">Complete check to JOIN</span>
-        <span class="cta-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-
-      <!-- Meta / SEBI educational disclaimer footer -->
-      <footer class="pt-1 space-y-3 text-center">
-        <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-slate-400">
-          <span>Secure Link</span>
-          <span aria-hidden="true">&bull;</span>
-          <span>Opens in Telegram</span>
-          <span aria-hidden="true">&bull;</span>
-          <span>No Payment</span>
-        </div>
-
-        <p class="text-[11px] leading-relaxed text-slate-500">
-          <strong class="text-slate-400 font-semibold">Disclaimer:</strong> Strictly for educational &amp; informational purposes only. We are not SEBI registered advisors and do not provide buy/sell recommendations or guaranteed returns.
-        </p>
-
-        <p class="text-[11px] leading-relaxed text-slate-500/90">
-          This site is not a part of the Facebook&trade; website or Facebook&trade; Inc., and is NOT endorsed by Facebook&trade; in any way.
+      <!-- Footer Links -->
+      <footer class="anim-section border-t border-[#1e293b] bg-[#090f1d]/70 px-5 py-5 text-center" style="--anim-delay: 0.62s;">
+        <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono-term text-[11px] uppercase tracking-widest text-[#fbbf24]">
+          <button type="button" data-modal="about" class="footer-link hover:underline underline-offset-4 cursor-pointer">ABOUT</button>
+          <button type="button" data-modal="terms" class="footer-link hover:underline underline-offset-4 cursor-pointer">TERMS</button>
+          <button type="button" data-modal="privacy" class="footer-link hover:underline underline-offset-4 cursor-pointer">PRIVACY</button>
+          <button type="button" data-modal="disclaimer" class="footer-link hover:underline underline-offset-4 cursor-pointer">DISCLAIMER</button>
+          <button type="button" data-modal="contact" class="footer-link hover:underline underline-offset-4 cursor-pointer">CONTACT</button>
+        </nav>
+        <p class="font-mono-term text-[10px] uppercase tracking-[0.2em] text-slate-500 mt-4">
+          FOR EDUCATIONAL PURPOSES ONLY
         </p>
       </footer>
+
     </div>
   </main>
 
+  <!-- Toast Notification (replaces alert()) -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 px-4 py-2.5 rounded-xl bg-[#0f172a] border border-amber-400/60 text-amber-200 font-mono-term text-xs shadow-2xl flex items-center gap-2"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#fbbf24]"></span>
+    <span id="toastMessage">Opening Harish Trading Academy Telegram Channel...</span>
+  </div>
+
+  <!-- Info Modal (for Footer Links) -->
+  <div
+    id="infoModal"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-panel w-full max-w-md rounded-2xl bg-[#0b1220] border border-[#1e293b] shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#1e293b] bg-[#090f1d]">
+        <h3 id="modalTitle" class="font-mono-term text-xs font-bold uppercase tracking-widest text-[#fbbf24]">INFORMATION</h3>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-white font-mono-term text-sm px-2 py-0.5 rounded hover:bg-slate-800 cursor-pointer">✕</button>
+      </div>
+      <div class="p-5">
+        <p id="modalContent" class="font-mono-term text-xs leading-relaxed text-slate-300"></p>
+      </div>
+      <div class="px-5 py-3 border-t border-[#1e293b] flex justify-end">
+        <button id="closeModalFooterBtn" type="button" class="px-4 py-1.5 rounded-lg bg-[#fbbf24] hover:bg-[#f59e0b] text-[#0b1220] font-bold text-xs uppercase tracking-wider cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
   <script>
-    // Verification state flags
-    let isVerified = false;
-    let isVerifying = false;
-    let verifyTimer = null;
+    const TELEGRAM_INVITE_URL = 'https://t.me/+1HnyTPMANWE0YTBl';
 
-    // Clean inline SVG fallback if Gautam.png fails to load
-    function handleAvatarError(img) {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = 'true';
-      const svgFallback = encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-          <rect width="160" height="160" fill="#0d2226"/>
-          <circle cx="80" cy="60" r="28" fill="#10b981" fill-opacity="0.35"/>
-          <path d="M28 144c4-28 26-44 52-44s48 16 52 44" fill="#10b981" fill-opacity="0.25"/>
-          <text x="80" y="148" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="14" font-weight="700">HTA</text>
-        </svg>`
-      );
-      img.src = `data:image/svg+xml,${svgFallback}`;
+    // 2. Toast Helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 3000);
     }
 
-    function setCtaUnlocked(unlocked) {
-      const cta = document.getElementById('joinCta');
-      const ctaText = document.getElementById('ctaText');
-      if (unlocked) {
-        cta.classList.add('is-unlocked');
-        cta.setAttribute('aria-disabled', 'false');
-        ctaText.textContent = 'JOIN TELEGRAM NOW';
-      } else {
-        cta.classList.remove('is-unlocked');
-        cta.setAttribute('aria-disabled', 'true');
-        ctaText.textContent = 'Complete check to JOIN';
+    // Safe redirect helper that handles sandboxed iframes / blocked popups
+    function redirectToTelegram(preferNewTab) {
+      try {
+        if (preferNewTab) {
+          const popup = window.open(TELEGRAM_INVITE_URL, '_blank', 'noopener,noreferrer');
+          if (popup) {
+            return;
+          }
+        }
+        if (window.top && window.top !== window) {
+          try {
+            window.top.location.assign(TELEGRAM_INVITE_URL);
+            return;
+          } catch (topErr) {
+            // Fallback to current frame navigation if cross-origin/sandboxed
+          }
+        }
+        window.location.assign(TELEGRAM_INVITE_URL);
+      } catch (err) {
+        showToast('Unable to auto-redirect here. Tap JOIN FREE TELEGRAM CHANNEL.');
       }
     }
 
-    function toggleVerification() {
-      if (isVerifying) return;
+    // 1. Live Redirect Countdown (15 -> 0)
+    (function startCountdown() {
+      let secondsLeft = 15;
+      const countdownEl = document.getElementById('countdownText');
 
-      const box = document.getElementById('verifyBox');
-      const checkbox = document.getElementById('verifyCheckbox');
-      const label = document.getElementById('verifyLabel');
-      const badge = document.getElementById('verifyBadge');
-
-      if (isVerified) {
-        isVerified = false;
-        box.classList.remove('is-verified');
-        box.setAttribute('aria-pressed', 'false');
-        checkbox.classList.remove('verified', 'verifying');
-        label.textContent = 'Verify you are human';
-        badge.innerHTML = 'Anti-Bot<br />Protected';
-        setCtaUnlocked(false);
-        return;
+      function triggerTick() {
+        countdownEl.classList.remove('countdown-tick');
+        void countdownEl.offsetWidth;
+        countdownEl.classList.add('countdown-tick');
       }
 
-      isVerifying = true;
-      clearTimeout(verifyTimer);
-      checkbox.classList.remove('verified');
-      checkbox.classList.add('verifying');
-      label.textContent = 'Verifying...';
-      badge.textContent = 'Checking';
+      const timer = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft > 0) {
+          countdownEl.textContent = `Redirecting in ${secondsLeft}s...`;
+          triggerTick();
+        } else {
+          countdownEl.textContent = 'Redirecting now...';
+          countdownEl.classList.remove('text-white');
+          countdownEl.classList.add('text-[#10b981]');
+          triggerTick();
+          clearInterval(timer);
+          showToast('Opening Harish Trading Academy Telegram...');
+          redirectToTelegram(false);
+        }
+      }, 1000);
+    })();
 
-      verifyTimer = setTimeout(() => {
-        isVerifying = false;
-        isVerified = true;
-        checkbox.classList.remove('verifying');
-        checkbox.classList.add('verified');
-        box.classList.add('is-verified');
-        box.setAttribute('aria-pressed', 'true');
-        label.textContent = 'Human Verified';
-        badge.textContent = 'Verified';
-        setCtaUnlocked(true);
-      }, 450);
-    }
+    // 3. CTA Button Click Handler
+    document.getElementById('ctaButton').addEventListener('click', function () {
+      showToast('Redirecting to Harish Trading Academy Telegram...');
+    });
 
-    function handleVerifyKey(event) {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggleVerification();
+    // 4. Footer Modal Logic
+    const modalData = {
+      about: {
+        title: 'ABOUT HARISH TRADING ACADEMY',
+        body: 'Harish Trading Academy is an educational stock market community focused on chart reading, price action concepts, Nifty/BankNifty structure, and disciplined risk management.'
+      },
+      terms: {
+        title: 'TERMS OF USE',
+        body: 'By accessing this terminal page, you agree that all shared charts, commentary, and frameworks are strictly for educational study and not for commercial redistribution.'
+      },
+      privacy: {
+        title: 'PRIVACY POLICY',
+        body: 'We do not sell personal data. Any external navigation to Telegram is governed by Telegram’s own privacy settings and policies.'
+      },
+      disclaimer: {
+        title: 'DISCLAIMER',
+        body: 'No SEBI-registered advisory tips, guaranteed returns, or signal promises are offered here. Always consult a certified financial advisor before trading.'
+      },
+      contact: {
+        title: 'CONTACT',
+        body: 'For community and educational inquiries, reach out via the official Harish Trading Academy Telegram channel.'
       }
+    };
+
+    const modal = document.getElementById('infoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+    let isClosingModal = false;
+
+    function openModal(key) {
+      const item = modalData[key];
+      if (!item) return;
+      isClosingModal = false;
+      modal.classList.remove('is-closing');
+      modalTitle.textContent = item.title;
+      modalContent.textContent = item.body;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    function handleCtaClick(event) {
-      if (!isVerified) {
-        event.preventDefault();
-        toggleVerification();
-      }
+    function closeModal() {
+      if (modal.classList.contains('hidden') || isClosingModal) return;
+      isClosingModal = true;
+      modal.classList.add('is-closing');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex', 'is-closing');
+        isClosingModal = false;
+      }, 180);
     }
+
+    document.querySelectorAll('[data-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn.getAttribute('data-modal')));
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('closeModalFooterBtn').addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
   </script>
 </body>
 </html>
